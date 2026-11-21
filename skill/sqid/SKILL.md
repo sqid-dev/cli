@@ -100,8 +100,8 @@ continue from whatever is missing.
   100 customer sites; Enterprise ("talk to us" at help@asksquid.ai, a custom plan) for more than 100 or custom terms. Suggest seeing
   it work in the Sandbox first (`sqid playground`).
 - The upgrade is owner only and needs a card. Never upgrade without an explicit yes; then
-  `sqid plan set oem --accept-terms` (it accepts the OEM Launch addendum,
-  https://sqid.dev/oem-launch-terms.html) or the console's billing page.
+  `sqid plan set oem --accept-terms` (it accepts the Master OEM Agreement,
+  https://sqid.dev/oem-agreement.html) or the console's billing page.
 - Then the same site steps as (a) for their first customer site or the Sandbox, and point at
   https://docs.sqid.dev/api-reference for embedding.
 
@@ -162,7 +162,7 @@ shows recent ones; `sqid moments tail` follows them live.
 `sqid billing status --json` (plan, card, balance, this month). `sqid billing card` opens the
 browser; never ask for card numbers. `sqid plan show` for the plan and renewal. `sqid plan set oem
 --accept-terms` upgrades to OEM Launch (only on an explicit yes from the owner; tell the user it
-accepts the OEM Launch addendum and charges $675/month for 500 identifications a month);
+accepts the Master OEM Agreement and charges $675/month for 500 identifications a month);
 `sqid plan packs buy 5000` buys OEM credits; `sqid billing topup 20` on Developer only ($0.25 a
 credit). If a payment needs the bank's confirmation, the CLI prints the console billing page.
 `sqid cap set 5000` limits identifications per site; `sqid usage --json` shows the month. `sqid logs api --failed` and `sqid logs webhooks

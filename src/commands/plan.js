@@ -12,16 +12,16 @@ Commands:
   packs buy <1000|5000|10000|25000>       OEM Launch: buy a credit pack on the saved card
                                           (1,000 $200 · 5,000 $900 · 10,000 $1,700 · 25,000 $4,000)
 
-OEM Launch addendum: https://sqid.dev/oem-launch-terms.html
+Master OEM Agreement: https://sqid.dev/oem-agreement.html
 Pricing: https://docs.sqid.dev/console/billing
 `;
 
-export const OEM_TERMS_URL = 'https://sqid.dev/oem-launch-terms.html';
+export const OEM_TERMS_URL = 'https://sqid.dev/oem-agreement.html';
 export const PACKS = { 1000 : 200, 5000 : 900, 10000 : 1700, 25000 : 4000 };   // credits -> USD
 
 const ERR = {
   no_card         : ['Add a card first.', 'sqid billing card'],
-  terms_required  : [`Pass --accept-terms to accept the OEM Launch addendum (${OEM_TERMS_URL}).`, 'sqid plan set oem --accept-terms'],
+  terms_required  : [`Pass --accept-terms to accept the Master OEM Agreement (${OEM_TERMS_URL}).`, 'sqid plan set oem --accept-terms'],
   already_oem     : ['The account is already on OEM.', 'sqid plan show'],
   upgrade_pending : ['An upgrade is already in flight; give it a minute.', 'sqid plan show'],
   not_live        : ['Billing is not live on this account yet.', 'sqid billing status'],
@@ -74,7 +74,7 @@ export async function run({ args, flags, mode }){
   }
   if(sub === 'set'){
     if(a === 'oem'){
-      if(flags['accept-terms'] !== true){ throw new CliError('terms_required', 'Upgrading to OEM Launch accepts the OEM Launch addendum.', ERR.terms_required[0], [{ command : ERR.terms_required[1], description : 'Upgrade' }], undefined, 2); }
+      if(flags['accept-terms'] !== true){ throw new CliError('terms_required', 'Upgrading to OEM Launch accepts the Master OEM Agreement.', ERR.terms_required[0], [{ command : ERR.terms_required[1], description : 'Upgrade' }], undefined, 2); }
       let r;
       try{ r = await api('POST', '/api/sqid/billing/plan', { flags, body : { plan : 'oem', accept_terms : true, request_id : requestId() } }); }catch(error){ throw wrap(error); }
       let text = r?.status === 'kept' ? 'Staying on OEM Launch; the scheduled downgrade is cancelled.' : 'Upgraded to OEM Launch ($675/month, 500 identifications a month included).';
