@@ -122,7 +122,7 @@ export async function loginLoopback({ onUrl, timeoutMs = 10 * 60 * 1000, open = 
         let got = u.searchParams.get('code');
         let st  = u.searchParams.get('state');
         if(err || !got || st !== state){
-          res.writeHead(400, { 'content-type' : 'text/html; charset=utf-8' }).end(page('Sign-in did not complete', err ? `${err}: ${u.searchParams.get('error_description') || ''}` : 'Missing code or state. Go back to your terminal and run <code>sqid login</code> again.'));
+          res.writeHead(400, { 'content-type' : 'text/html; charset=utf-8' }).end(page('Sign-in did not complete', err ? esc(`${err}: ${u.searchParams.get('error_description') || ''}`) : 'Missing code or state. Go back to your terminal and run <code>sqid login</code> again.'));
           clearTimeout(timer);
           return reject(new CliError('login_denied', err ? `Sign-in refused: ${err}` : 'Callback without a valid code.', 'Run `sqid login` again.'));
         }
